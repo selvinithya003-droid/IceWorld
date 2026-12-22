@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IceWorld | Sweet Scoops Await</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fff5f7;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        nav {
+            background: #fff;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ff3e6c;
+        }
+
+        .logo span {
+            color: #633974;
+        }
+
+        .nav__links {
+            display: flex;
+            gap: 1rem;
+            list-style: none;
+        }
+
+        .nav__btns .btn {
+            background: #ff3e6c;
+            border: none;
+            color: #fff;
+            padding: 0.5rem;
+            border-radius: 5px;
+            margin-left: 10px;
+            cursor: pointer;
+        }
+
+        .nav_menu_btn {
+            display: none;
+            font-size: 1.5rem;
+        }
+
+        header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 2rem 1rem;
+            background: linear-gradient(to bottom, #ffe1ec, #fff);
+        }
+
+        header h1 {
+            font-size: 2rem;
+            color: #333;
+        }
+
+        header h1 span {
+            color: #ff3e6c;
+        }
+
+        .btn {
+            background: #ff3e6c;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 30px;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #e6385a;
+            transform: scale(1.05);
+        }
+
+        .section_container {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .section__header {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .section__description {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            color: #666;
+        }
+
+        .popular__grid,
+        .discover__grid {
+            display: grid;
+            gap: 2rem;
+            grid-template-columns: 1fr;
+        }
+
+        .popular__card,
+        .discover__card {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .popular__card:hover,
+        .discover__card:hover {
+            transform: translateY(-5px);
+        }
+
+        .popular_card_content,
+        .discover_card_content {
+            padding: 1rem;
+        }
+
+        .discover_card_btn {
+            margin-top: 1rem;
+        }
+
+        .banner {
+            background: linear-gradient(to right, #fbc2eb, #a6c1ee);
+            padding: 4rem 2rem;
+            text-align: center;
+            color: #333;
+        }
+
+        .banner__flex {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .banner__card h4 {
+            margin-top: 1rem;
+        }
+
+        .subscribe_container form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            align-items: center;
+            margin-top: 1.5rem;
+        }
+
+        .subscribe_container input {
+            padding: 0.75rem 1rem;
+            border: 1px solid #ccc;
+            border-radius: 25px;
+            width: 80%;
+            max-width: 400px;
+        }
+
+        footer {
+            background: #222;
+            color: #fff;
+            padding: 2rem 1rem;
+        }
+
+        .footer__links {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+
+        .footer__bar {
+            text-align: center;
+            font-size: 0.875rem;
+        }
+
+        .socials {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        .socials i {
+            font-size: 1.25rem;
+            color: #ff3e6c;
+        }
+
+        @media (min-width: 768px) {
+
+            .popular__grid,
+            .discover__grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .banner__flex {
+                flex-direction: row;
+                justify-content: center;
+            }
+
+            .nav_menu_btn {
+                display: none;
+            }
+
+            .nav__links {
+                display: flex !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav__links {
+                display: none;
+                flex-direction: column;
+                gap: 1rem;
+                background: #fff;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                width: 100%;
+                padding: 1rem;
+                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav__links.active {
+                display: flex;
+            }
+
+            .nav_menu_btn {
+                display: block;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="logo">Ice<span>World</span></div>
+        <div class="nav_menu_btn" id="menu-btn"><i class="ri-menu-3-line"></i></div>
+        <ul class="nav__links" id="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#categories">Categories</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+        </ul>
+        <div class="nav__btns">
+            <button class="btn"><i class="ri-shopping-cart-line"></i></button>
+            <button class="btn"><i class="ri-notification-3-fill"></i></button>
+        </div>
+    </nav>
+
+    <header id="home">
+        <h1>WELCOME TO OUR <span>ICE CREAM</span> WORLD</h1>
+        <p class="section__description">
+            Indulge in a delightful journey of flavors! Discover creamy, delicious
+            ice creams crafted to bring joy to every scoop. Welcome to your sweet escape!
+        </p>
+        <button class="btn">Buy Now</button>
+        <ul class="socials">
+            <li><a href="#"><i class="ri-facebook-fill"></i></a></li>
+            <li><a href="#"><i class="ri-twitter-fill"></i></a></li>
+            <li><a href="#"><i class="ri-pinterest-line"></i></a></li>
+            <li><a href="#"><i class="ri-phone-fill"></i></a></li>
+        </ul>
+    </header>
+
+    <section class="section_container popular_container" id="menu">
+        <h2 class="section__header">Popular Ice-Cream</h2>
+        <div class="popular__grid">
+            <div class="popular__card"><img src="mango.jpg" alt="Mango Tango" />
+                <div class="popular_card_content">
+                    <h4>Mango Tango Sorbet</h4>
+                    <h3>$5.49</h3>
+                </div>
+            </div>
+            <div class="popular__card"><img src="chocolate.jpg" alt="Chocolate Fudge" />
+                <div class="popular_card_content">
+                    <h4>Chocolate Fudge Delight</h4>
+                    <h3>$5.99</h3>
+                </div>
+            </div>
+            <div class="popular__card"><img src="str.jpg" alt="Strawberry Swirl" />
+                <div class="popular_card_content">
+                    <h4>Strawberry Swirl Bliss</h4>
+                    <h3>$4.99</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section_container discover_container" id="categories">
+        <h2 class="section__header">Most Selling Ice-Cream</h2>
+        <p class="section__description">
+            Discover our crowd favorites! These ice creams are loved by everyone and
+            have become the top picks for their irresistible flavors and creamy textures.
+        </p>
+        <div class="discover__grid">
+            <div class="discover__card">
+                <img src="double.jpg" alt="Double Chocolate" />
+                <div class="discover_card_content">
+                    <h4>Double Chocolate Crunch</h4>
+                    <p class="section__description">Rich and creamy with premium cocoa and crunchy chunks.</p>
+                    <h3>$6.99 <span><s>$9.99</s></span></h3>
+                    <div class="discover_card_btn"><button class="btn">Buy Now</button></div>
+                </div>
+            </div>
+            <div class="discover__card">
+                <img src="berry.jpg" alt="Strawberry Cheesecake" />
+                <div class="discover_card_content">
+                    <h4>Strawberry Cheesecake Bliss</h4>
+                    <p class="section__description">Feels like a slice of strawberry cheesecake in every scoop.</p>
+                    <h3>$5.99 <span><s>$8.99</s></span></h3>
+                    <div class="discover_card_btn"><button class="btn">Buy Now</button></div>
+                </div>
+            </div>
+            <div class="discover__card">
+                <img src="cream.jpg" alt="Cookies and Cream" />
+                <div class="discover_card_content">
+                    <h4>Classic Cookies and Cream</h4>
+                    <p class="section__description">Velvety vanilla ice cream packed with cookie chunks.</p>
+                    <h3>$5.49 <span><s>$10.49</s></span></h3>
+                    <div class="discover_card_btn"><button class="btn">Buy Now</button></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="banner">
+        <h2 class="section__header">Get Yummy Ice-Cream at a Reasonable Price</h2>
+        <p class="section__description">Treat yourself without breaking the bank. Premium flavors, sweet prices.</p>
+        <div class="banner__flex">
+            <div class="banner__card"><img src="assets/banner-1.png" alt="Fresh & Natural" />
+                <h4>Fresh & Natural</h4>
+            </div>
+            <div class="banner__card"><img src="assets/banner-2.png" alt="Quick Packaging" />
+                <h4>Quick Packaging</h4>
+            </div>
+            <div class="banner__card"><img src="assets/banner-3.png" alt="Fast Delivery" />
+                <h4>Fast Delivery</h4>
+            </div>
+        </div>
+    </section>
+
+    <section class="section_container subscribe_container" id="contact">
+        <h2 class="section__header">Subscribe For Discounts</h2>
+        <p class="section__description">Get exclusive discounts and updates on our latest flavors.</p>
+        <form>
+            <input type="email" placeholder="Type Your Email" required />
+            <button class="btn">Subscribe</button>
+        </form>
+    </section>
+
+    <footer>
+        <ul class="footer__links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#categories">Categories</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+        </ul>
+        <ul class="socials">
+            <li><a href="#"><i class="ri-facebook-fill"></i></a></li>
+            <li><a href="#"><i class="ri-twitter-fill"></i></a></li>
+            <li><a href="#"><i class="ri-pinterest-line"></i></a></li>
+            <li><a href="#"><i class="ri-phone-fill"></i></a></li>
+        </ul>
+        <div class="footer__bar">Copyright © 2025 IceWorld. All rights reserved.</div>
+    </footer>
+
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const navLinks = document.getElementById('nav-links');
+
+        menuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        ScrollReveal().reveal('.popular_card, .discover_card', {
+            interval: 200,
+            origin: 'bottom',
+            distance: '20px',
+            duration: 800,
+            reset: true
+        });
+    </script>
+    <script src="https://unpkg.com/scrollreveal"></script>
+</body>
+
+</html>
